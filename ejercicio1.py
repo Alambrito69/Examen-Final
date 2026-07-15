@@ -36,47 +36,66 @@ def actualizar_precio(codigo, nuevo_precio):
 def validar_codigo(codigo):
     if " " in codigo:
         return False
-    return True
+    elif len(codigo)==0:
+        return False
+    else:
+        return True
 def validar_titulo(titulo):
     if " " in titulo:
+        return False
+    elif len(titulo)==0:
         return False
     return True
 def validar_genero(genero):
     if " " in genero:
         return False
+    elif len(genero)==0:
+        return False
     return True
 def validar_duracion(duracion):
     try:
-        if duracion<0:
-           return False
-        return True
+        if duracion>0:
+           return True
+        if len(duracion)==0:
+            return False
+        return False
     except:
         return False
 def validar_clasificacion(clasificacion):
     if clasificacion=="A" or clasificacion=="B" or clasificacion=="C":
         return True
+    elif len(clasificacion)==0:
+        return False
     return False
 def validar_idioma(idioma):
     if " " in idioma:
         return False
+    elif len(idioma)==0:
+        return False
     return True
-def validar_3D():
+def validar_3D(es_3d):
     if es_3d=="s":
         return True
     elif es_3d=="n":
         return False
+    elif len(es_3d)==0:
+        return False
 def validar_precio(precio):
     try:
-        if precio<0:
-           return False
-        return True
+        if precio>0:
+           return True
+        elif len(precio)==0:
+            return False
+        return False
     except:
         return False
 def validar_cupos(cupos):
     try:
-        if cupos<=0:
-           return False
-        return True
+        if cupos>=0:
+           return True
+        elif len(clasificacion)==0:
+            return False
+        return False
     except:
         return False
 
@@ -86,6 +105,7 @@ def agregar_pelicula(codigo, titulo, genero, duracion, clasificacion, idioma, es
     }
     peliculas.update(agregar_pelicula)
 
+def eliminar_
 
 while True:
     mostrar_menu()
@@ -105,62 +125,71 @@ while True:
             except:
                 print("Ingrese solo números enteros!!")
     elif opcion==3:
-        
+        codigo_peli_a_actualizar = input("Ingrese el código de la película que desea actualizar: ").lower()
+        while True:
+            try:
+                nuevo_precio = input("Ingrese su nuevo precio: ")
+                if nuevo_precio>0:
+                    break
+                print("Debe ser un número positivo!")
+            except:
+                print("Debe ingresar solo números enteros!!!")
         input("¿Desea actualizar otro precio (s/n)?: ") 
     elif opcion==4:
         while True:
             codigo = input("Ingrese código de película: ")
-            validar_codigo(codigo)
-            if codigo==True:
+            if validar_codigo(codigo)==True:
                 break
             print("Codigo existente!")
         while True:
             titulo = input("Ingrese titulo: ")
-            validar_titulo(titulo)
-            if titulo==True:
+            if validar_titulo(titulo)==True:
                 break
             print("No puede escribir un titulo en blanco!")
         while True:
             genero = input("Ingrese género: ")
-            validar_genero(genero)
-            if genero==True:
+            if validar_genero(genero)==True:
                 break
             print("No puede dejar en blanco!")
         while True:
-            duracion = input("Ingrese duración (minutos): ")
-            validar_duracion(duracion)
-            if duracion==True:
-                break
-            print("La duración no puede ser menor a 0!!")
+            try:
+                duracion = int(input("Ingrese duración (minutos): "))
+                if validar_duracion(duracion)==True:
+                    break
+                print("La duración no puede ser menor a 0!!")
+            except:
+                print("Debe ingresar solo números enteros!!")
         while True:
-            clasificacion = input("Ingrese clasificación: ")
-            validar_clasificacion(clasificacion)
-            if clasificacion==True:
+            clasificacion = input("Ingrese clasificación: ").upper()
+            if validar_clasificacion(clasificacion)==True:
                 break
             print("Solo aceptamos clasificacion A, B o C!!")
         while True:
             idioma = input("Ingrese idioma: ")
-            validar_idioma(idioma)
-            if idioma==True:
+            if validar_idioma(idioma)==True:
                 break
             print("No puede dejar en blanco!")
         es_3d = input("¿Es 3D? (s/n):")
         validar_3D(es_3d)
         while True:
-            precio = input("Ingrese precio: ")
-            validar_precio(precio)
-            if precio==True:
-                break
-            print("El precio no puede ser menor a 0!!")
+            try:
+                precio = int(input("Ingrese precio: "))
+                if validar_precio(precio)==True:
+                    break
+                print("El precio no puede ser menor a 0!!")
+            except:
+                print("Deben ingresar solo números enteros!!")
         while True:
-            cupos = input("Ingrese cupos: ")
-            validar_cupos(cupos)
-            if cupos==True:
-                break
-            print("El precio debe ser mayor o igual a 0!!")
+            try:
+                cupos = int(input("Ingrese cupos: "))
+                if validar_cupos(cupos)==True:
+                    break
+                print("El precio debe ser mayor o igual a 0!!")
+            except:
+                print("Debe ingresar solo números enteros!!")
     elif opcion==5:
         pelicula_a_eliminar = input("Ingrese el codigo de la peicula que desea eliminar: ")
-
+        buscar_codigo(pelicula_a_eliminar)
     elif opcion==6:
         print("Programa finalizado.")
         break
